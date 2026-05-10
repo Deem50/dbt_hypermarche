@@ -1,9 +1,22 @@
 ﻿dbt_hypermarche:
-  target: dev
+  target: dev_duckdb
+
   outputs:
-    dev:
+    # === DuckDB (developpement local, rapide, sans cloud) ===
+    dev_duckdb:
       type: duckdb
       path: dbt_hypermarche.db
       extensions:
         - httpfs
       threads: 2
+
+    # === Snowflake (production, cloud) ===
+    dev_snowflake:
+      type: snowflake
+      account: DGKBTBG-UH31229
+      user: Bako72
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      database: analytics
+      warehouse: transforming
+      schema: dbt_bdembele
+      threads: 6
