@@ -1,0 +1,36 @@
+﻿name: "dbt_hypermarche"
+version: "1.0.0"
+config-version: 2
+
+profile: "dbt_hypermarche"
+
+flags:
+  send_anonymous_usage_stats: False
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["data_tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_hypermarche:
+    +materialized: table
+    +persist_docs:
+      relation: true
+      columns: true
+    raw:
+      +schema: raw
+      +tags: [raw]
+    stg:
+      +materialized: view
+      +schema: stg
+      +tags: [stg]
+    dtm:
+      +schema: dtm
+      +tags: [dtm]

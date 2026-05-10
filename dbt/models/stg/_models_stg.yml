@@ -1,0 +1,17 @@
+﻿version: 2
+
+models:
+  - name: stg_commande
+    description: 'la dimension des clients'
+    columns:
+      - name: id_commande
+        description: 'mon super id client'
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_retour_commande
+    description: 'les retours de commandes'
+
+  - name: stg_zone_has_responsable
+    description: 'responsables par zone'
