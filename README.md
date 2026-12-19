@@ -92,4 +92,4 @@ dbt (modèles, sources, tests, macros, exposures, documentation) · SQL · DuckD
 
 ## Auteur
 
-**Boubacar Dembele**, Université Toulouse Capitole
+**Boubacar Dembele**, étudiant en data chez Decode · [LinkedIn](https://www.linkedin.com/in/boubacar-sidiki-dembele-b55069251/)
